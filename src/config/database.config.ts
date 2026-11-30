@@ -4,6 +4,8 @@ import logger from "#config/logger.js";
 import { Sequelize } from "@sequelize/core";
 import { MySqlDialect } from "@sequelize/mysql";
 import { Hotel } from "#database/models/hotel.js";
+import { RoomCategory } from "#database/models/room-category.js";
+import { Room } from "#database/models/room.js";
 
 const config: Config = {
   development: {
@@ -18,14 +20,14 @@ const config: Config = {
 
 export default config;
 
-const sequelize = new Sequelize({
+export const sequelize = new Sequelize({
   dialect: MySqlDialect,
   database: config.development.database,
   user: config.development.username,
   password: config.development.password || "",
   host: config.development.host,
   port: config.development.port,
-  models: [Hotel],
+  models: [Hotel, RoomCategory, Room],
   logging: (...msg) => logger.info(msg),
 });
 

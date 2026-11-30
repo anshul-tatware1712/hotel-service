@@ -1,6 +1,6 @@
 import { DataTypes, Model } from "@sequelize/core";
 import type { InferAttributes, InferCreationAttributes, CreationOptional } from "@sequelize/core";
-import { Attribute, PrimaryKey, AutoIncrement, NotNull, Default, Table } from "@sequelize/core/decorators-legacy";
+import { Attribute, PrimaryKey, AutoIncrement, NotNull, Table } from "@sequelize/core/decorators-legacy";
 
 @Table({ tableName: "rooms", underscored: true, timestamps: true })
 export class Room extends Model<InferAttributes<Room>, InferCreationAttributes<Room>> {
@@ -32,11 +32,9 @@ export class Room extends Model<InferAttributes<Room>, InferCreationAttributes<R
   declare updatedAt: CreationOptional<Date>;
 
   @Attribute(DataTypes.DATE)
-  @Default(null)
   declare deletedAt: CreationOptional<Date> | null;
 
   @Attribute(DataTypes.INTEGER)
-  @Default(null)
   declare bookingId?: number | null;
 }
 

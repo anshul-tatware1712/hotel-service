@@ -9,4 +9,8 @@ export class RoomCategoryRepository extends BaseRepository<RoomCategory> {
   async findAllByHotelId({ hotelId }: { hotelId: number }) {
     return this.model.findAll({ where: { hotelId, deletedAt: null } });
   }
+
+  async findAllActive() {
+    return this.model.findAll({ where: { deletedAt: null } });
+  }
 }

@@ -2,6 +2,7 @@ import logger from "#config/logger.js";
 import { connectDB } from "#config/database.config.js";
 import errorHandler from "#middleware/error.middleware.js";
 import requestLogger from "#middleware/logger.middleware.js";
+import { scheduleRoomAvailabilityJob } from "#jobs/room-availability.job.js";
 
 import router from "#router/index.js";
 import express, { type Request, type Response } from "express";
@@ -21,6 +22,7 @@ app.use(errorHandler);
 
 async function startServer(): Promise<void> {
   await connectDB();
+  scheduleRoomAvailabilityJob();
 
   app.listen(port, () => {
     logger.info(`Server is running on http://localhost:${port}`);
