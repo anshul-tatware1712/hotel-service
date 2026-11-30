@@ -3,11 +3,34 @@ import { Hotel } from "#database/models/hotel.js";
 import { NotFoundError } from "#utils/app.errors.js";
 import { BaseRepository } from "./base.repository.js";
 import { Op, QueryTypes } from "@sequelize/core";
-import type { HotelSearchFilters } from "#dto/hotel.dto.js";
+import type { HotelSearchFilters, HotelSort } from "#dto/hotel.dto.js";
+
+const SORT_ORDERS: Record<HotelSort, [string, "ASC" | "DESC"][]> = {
+  rating: [
+    ["rating", "DESC"],
+    ["id", "ASC"],
+  ],
+  "price-asc": [
+    ["price", "ASC"],
+    ["id", "ASC"],
+  ],
+  "price-desc": [
+    ["price", "DESC"],
+    ["id", "ASC"],
+  ],
+};
 
 export class HotelRepository extends BaseRepository<Hotel> {
   constructor() {
     super(Hotel);
+  }
+
+  async findAmenityNames(hotelId: number): Promise<string[]> {
+    const rows = await this.model.sequelize!.query<{ name: string }>(
+      `SELECT a.name FROM hotel_amenities ha JOIN amenities a ON a.id = ha.amenityId WHERE ha.hotelId = :hotelId ORDER BY a.name`,
+      { replacements: { hotelId }, type: QueryTypes.SELECT },
+    );
+    return rows.map((row) => row.name);
   }
 
   async findAll() {
@@ -60,7 +83,7 @@ export class HotelRepository extends BaseRepository<Hotel> {
       where,
       limit: filters.limit ?? 20,
       offset: filters.offset ?? 0,
-      order: [["rating", "DESC"]],
+      order: SORT_ORDERS[filters.sort ?? "rating"],
     });
   }
 

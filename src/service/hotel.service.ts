@@ -10,7 +10,9 @@ export async function createHotelService(hotelData: hotelDto) {
 
 export async function getHotelByIdService(id: number) {
   const hotel = await hotelRepository.findById(id);
-  return hotel;
+  if (!hotel) return hotel;
+  const amenities = await hotelRepository.findAmenityNames(id);
+  return { ...hotel.toJSON(), amenities };
 }
 
 export async function getAllHotelsService() {

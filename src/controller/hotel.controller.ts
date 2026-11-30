@@ -38,7 +38,7 @@ export async function getAllHotelsHandler(req: Request, res: Response, next: Nex
 }
 
 export async function searchHotelsHandler(req: Request, res: Response, next: NextFunction) {
-  const { city, country, minPrice, maxPrice, minRating, amenities, limit, offset } = req.query;
+  const { city, country, minPrice, maxPrice, minRating, amenities, sort, limit, offset } = req.query;
 
   const hotelsResponse = await searchHotelsService({
     city: city as string | undefined,
@@ -47,6 +47,7 @@ export async function searchHotelsHandler(req: Request, res: Response, next: Nex
     maxPrice: maxPrice !== undefined ? Number(maxPrice) : undefined,
     minRating: minRating !== undefined ? Number(minRating) : undefined,
     amenities: amenities ? (amenities as string).split(",").map((name) => name.trim()) : undefined,
+    sort: sort === "price-asc" || sort === "price-desc" ? sort : "rating",
     limit: limit !== undefined ? Number(limit) : undefined,
     offset: offset !== undefined ? Number(offset) : undefined,
   });
