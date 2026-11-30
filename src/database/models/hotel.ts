@@ -24,6 +24,24 @@ export class Hotel extends Model<InferAttributes<Hotel>, InferCreationAttributes
   @NotNull
   declare country: string;
 
+  @Attribute(DataTypes.STRING(2048))
+  declare imageUrl: CreationOptional<string | null>;
+
+  @Attribute(DataTypes.TEXT)
+  declare description: CreationOptional<string | null>;
+
+  @Attribute(DataTypes.DECIMAL(10, 2))
+  declare price: CreationOptional<number | null>;
+
+  @Attribute(DataTypes.DECIMAL(3, 1))
+  declare rating: CreationOptional<number | null>;
+
+  @Attribute(DataTypes.DECIMAL(10, 7))
+  declare latitude: CreationOptional<number | null>;
+
+  @Attribute(DataTypes.DECIMAL(10, 7))
+  declare longitude: CreationOptional<number | null>;
+
   @Attribute(DataTypes.DATE)
   declare createdAt: CreationOptional<Date>;
 

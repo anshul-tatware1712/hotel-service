@@ -6,6 +6,8 @@ import { MySqlDialect } from "@sequelize/mysql";
 import { Hotel } from "#database/models/hotel.js";
 import { RoomCategory } from "#database/models/room-category.js";
 import { Room } from "#database/models/room.js";
+import { Amenity } from "#database/models/amenity.js";
+import { HotelAmenity } from "#database/models/hotel-amenity.js";
 
 const config: Config = {
   development: {
@@ -27,7 +29,7 @@ export const sequelize = new Sequelize({
   password: config.development.password || "",
   host: config.development.host,
   port: config.development.port,
-  models: [Hotel, RoomCategory, Room],
+  models: [Hotel, RoomCategory, Room, Amenity, HotelAmenity],
   logging: (...msg) => logger.info(msg),
 });
 

@@ -2,6 +2,7 @@ import {
   createHotelHandler,
   getAllHotelsHandler,
   getHotelByIdHandler,
+  searchHotelsHandler,
   updateHotelHandler,
   deleteHotelHandler,
 } from "#controller/hotel.controller.js";
@@ -17,6 +18,7 @@ hotelRouter.param("id", validateIdParam);
 
 hotelRouter.post("/", requireAdmin, validateSchema(hotelSchema), createHotelHandler);
 hotelRouter.get("/", getAllHotelsHandler);
+hotelRouter.get("/search", searchHotelsHandler);
 hotelRouter.get("/:id", getHotelByIdHandler);
 hotelRouter.put("/:id", requireAdmin, validateSchema(hotelUpdateSchema), updateHotelHandler);
 hotelRouter.delete("/:id", requireAdmin, deleteHotelHandler);

@@ -2,6 +2,8 @@ import logger from "#config/logger.js";
 import { Hotel } from "#database/models/hotel.js";
 import { NotFoundError } from "#utils/app.errors.js";
 import { BaseRepository } from "./base.repository.js";
+import { Op, QueryTypes } from "@sequelize/core";
+import type { HotelSearchFilters } from "#dto/hotel.dto.js";
 
 export class HotelRepository extends BaseRepository<Hotel> {
   constructor() {
@@ -22,6 +24,44 @@ export class HotelRepository extends BaseRepository<Hotel> {
 
     logger.info(`Hotels found: ${hotels.length}`);
     return hotels;
+  }
+
+  async search(filters: HotelSearchFilters) {
+    const where: Record<string, unknown> = { deletedAt: null };
+
+    if (filters.city) where.city = filters.city;
+    if (filters.country) where.country = filters.country;
+    if (filters.minRating !== undefined) where.rating = { [Op.gte]: filters.minRating };
+    if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {
+      where.price = {
+        ...(filters.minPrice !== undefined ? { [Op.gte]: filters.minPrice } : {}),
+        ...(filters.maxPrice !== undefined ? { [Op.lte]: filters.maxPrice } : {}),
+      };
+    }
+
+    if (filters.amenities && filters.amenities.length > 0) {
+      const placeholders = filters.amenities.map((_, i) => `:amenity${i}`).join(", ");
+      const replacements = Object.fromEntries(filters.amenities.map((name, i) => [`amenity${i}`, name]));
+      const matchingHotelIds = await this.model.sequelize!.query<{ hotelId: number }>(
+        `SELECT ha.hotelId
+         FROM hotel_amenities ha
+         JOIN amenities a ON a.id = ha.amenityId
+         WHERE a.name IN (${placeholders})
+         GROUP BY ha.hotelId
+         HAVING COUNT(DISTINCT a.name) = :amenityCount`,
+        { replacements: { ...replacements, amenityCount: filters.amenities.length }, type: QueryTypes.SELECT },
+      );
+      const ids = matchingHotelIds.map((row) => row.hotelId);
+      if (ids.length === 0) return [];
+      where.id = { [Op.in]: ids };
+    }
+
+    return this.model.findAll({
+      where,
+      limit: filters.limit ?? 20,
+      offset: filters.offset ?? 0,
+      order: [["rating", "DESC"]],
+    });
   }
 
   async softDelete(id: number) {

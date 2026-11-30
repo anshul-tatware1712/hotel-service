@@ -1,4 +1,4 @@
-import type { hotelDto } from "#dto/hotel.dto.js";
+import type { hotelDto, HotelSearchFilters } from "#dto/hotel.dto.js";
 import { HotelRepository } from "#repository/hotel.repository.js";
 
 const hotelRepository = new HotelRepository();
@@ -15,6 +15,11 @@ export async function getHotelByIdService(id: number) {
 
 export async function getAllHotelsService() {
   const hotels = await hotelRepository.findAll();
+  return hotels;
+}
+
+export async function searchHotelsService(filters: HotelSearchFilters) {
+  const hotels = await hotelRepository.search(filters);
   return hotels;
 }
 

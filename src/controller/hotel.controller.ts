@@ -1,4 +1,11 @@
-import { createHotelService, deleteHotelService, getAllHotelsService, getHotelByIdService, updateHotelService } from "#service/hotel.service.js";
+import {
+  createHotelService,
+  deleteHotelService,
+  getAllHotelsService,
+  getHotelByIdService,
+  searchHotelsService,
+  updateHotelService,
+} from "#service/hotel.service.js";
 import type { NextFunction, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
 
@@ -23,6 +30,27 @@ export async function getHotelByIdHandler(req: Request, res: Response, next: Nex
 
 export async function getAllHotelsHandler(req: Request, res: Response, next: NextFunction) {
   const hotelsResponse = await getAllHotelsService();
+  res.status(StatusCodes.OK).json({
+    message: "Hotels found successfully",
+    data: hotelsResponse,
+    success: true,
+  });
+}
+
+export async function searchHotelsHandler(req: Request, res: Response, next: NextFunction) {
+  const { city, country, minPrice, maxPrice, minRating, amenities, limit, offset } = req.query;
+
+  const hotelsResponse = await searchHotelsService({
+    city: city as string | undefined,
+    country: country as string | undefined,
+    minPrice: minPrice !== undefined ? Number(minPrice) : undefined,
+    maxPrice: maxPrice !== undefined ? Number(maxPrice) : undefined,
+    minRating: minRating !== undefined ? Number(minRating) : undefined,
+    amenities: amenities ? (amenities as string).split(",").map((name) => name.trim()) : undefined,
+    limit: limit !== undefined ? Number(limit) : undefined,
+    offset: offset !== undefined ? Number(offset) : undefined,
+  });
+
   res.status(StatusCodes.OK).json({
     message: "Hotels found successfully",
     data: hotelsResponse,
