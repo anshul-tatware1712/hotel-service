@@ -17,6 +17,7 @@
     "build": "tsc",
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
+    "db:enrich": "tsx --env-file .env scripts/enrich-hotels.ts",
     "lint:fix": "eslint --fix .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

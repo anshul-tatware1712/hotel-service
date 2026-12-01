@@ -42,6 +42,18 @@ export class Hotel extends Model<InferAttributes<Hotel>, InferCreationAttributes
   @Attribute(DataTypes.DECIMAL(10, 7))
   declare longitude: CreationOptional<number | null>;
 
+  @Attribute(DataTypes.DECIMAL(10, 2))
+  declare cleaningFee: CreationOptional<number | null>;
+
+  @Attribute(DataTypes.DECIMAL(10, 2))
+  declare extraPersonFee: CreationOptional<number | null>;
+
+  @Attribute(DataTypes.INTEGER)
+  declare guestsIncluded: CreationOptional<number | null>;
+
+  @Attribute(DataTypes.INTEGER)
+  declare maxGuests: CreationOptional<number | null>;
+
   @Attribute(DataTypes.DATE)
   declare createdAt: CreationOptional<Date>;
 
