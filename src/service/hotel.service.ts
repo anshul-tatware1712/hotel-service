@@ -34,3 +34,7 @@ export async function updateHotelService(id: number, hotelData: Partial<hotelDto
   const hotel = await hotelRepository.update(id, hotelData);
   return hotel;
 }
+
+export async function getHotelReviewsService(id: number, limit: number, offset: number) {
+  return hotelRepository.findReviews(id, limit, offset);
+}

@@ -2,6 +2,7 @@ import {
   createHotelHandler,
   getAllHotelsHandler,
   getHotelByIdHandler,
+  getHotelReviewsHandler,
   searchHotelsHandler,
   updateHotelHandler,
   deleteHotelHandler,
@@ -20,6 +21,7 @@ hotelRouter.post("/", requireAdmin, validateSchema(hotelSchema), createHotelHand
 hotelRouter.get("/", getAllHotelsHandler);
 hotelRouter.get("/search", searchHotelsHandler);
 hotelRouter.get("/:id", getHotelByIdHandler);
+hotelRouter.get("/:id/reviews", getHotelReviewsHandler);
 hotelRouter.put("/:id", requireAdmin, validateSchema(hotelUpdateSchema), updateHotelHandler);
 hotelRouter.delete("/:id", requireAdmin, deleteHotelHandler);
 

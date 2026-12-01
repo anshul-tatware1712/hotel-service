@@ -20,6 +20,13 @@ const SORT_ORDERS: Record<HotelSort, [string, "ASC" | "DESC"][]> = {
   ],
 };
 
+export interface HotelReview {
+  id: number;
+  reviewerName: string;
+  comment: string;
+  reviewedAt: Date;
+}
+
 export class HotelRepository extends BaseRepository<Hotel> {
   constructor() {
     super(Hotel);
@@ -31,6 +38,13 @@ export class HotelRepository extends BaseRepository<Hotel> {
       { replacements: { hotelId }, type: QueryTypes.SELECT },
     );
     return rows.map((row) => row.name);
+  }
+
+  async findReviews(hotelId: number, limit: number, offset: number): Promise<HotelReview[]> {
+    return this.model.sequelize!.query<HotelReview>(
+      `SELECT id, reviewerName, comment, reviewedAt FROM reviews WHERE hotelId = :hotelId ORDER BY reviewedAt DESC, id DESC LIMIT :limit OFFSET :offset`,
+      { replacements: { hotelId, limit, offset }, type: QueryTypes.SELECT },
+    );
   }
 
   async findAll() {

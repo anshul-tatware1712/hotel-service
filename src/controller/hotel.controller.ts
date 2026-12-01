@@ -3,6 +3,7 @@ import {
   deleteHotelService,
   getAllHotelsService,
   getHotelByIdService,
+  getHotelReviewsService,
   searchHotelsService,
   updateHotelService,
 } from "#service/hotel.service.js";
@@ -73,6 +74,17 @@ export async function updateHotelHandler(req: Request, res: Response, next: Next
   res.status(StatusCodes.OK).json({
     message: "Hotel updated successfully",
     data: hotelResponse,
+    success: true,
+  });
+}
+
+export async function getHotelReviewsHandler(req: Request, res: Response) {
+  const limit = Math.min(Math.max(Math.floor(Number(req.query.limit)) || 10, 1), 50);
+  const offset = Math.max(Math.floor(Number(req.query.offset)) || 0, 0);
+  const reviews = await getHotelReviewsService(Number(req.params.id), limit, offset);
+  res.status(StatusCodes.OK).json({
+    message: "Reviews found successfully",
+    data: reviews,
     success: true,
   });
 }

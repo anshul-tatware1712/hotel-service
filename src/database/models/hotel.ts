@@ -36,6 +36,9 @@ export class Hotel extends Model<InferAttributes<Hotel>, InferCreationAttributes
   @Attribute(DataTypes.DECIMAL(3, 1))
   declare rating: CreationOptional<number | null>;
 
+  @Attribute(DataTypes.INTEGER)
+  declare reviewCount: CreationOptional<number>;
+
   @Attribute(DataTypes.DECIMAL(10, 7))
   declare latitude: CreationOptional<number | null>;
 
